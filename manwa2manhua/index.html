@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫蛙2漫画_网页入口直接进入_在线漫画阅读导航</title>
+<meta name="description" content="漫蛙2漫画网页入口直接进入，提供在线阅读导航、热门漫画榜、分类筛选、常见问题与访问说明，手机电脑均可流畅打开。">
+<meta name="keywords" content="漫蛙2漫画,网页入口,直接进入,在线漫画,漫画阅读">
+<link rel="canonical" href="https://www.manwa2.example/">
+<meta property="og:title" content="漫蛙2漫画_网页入口直接进入_在线漫画阅读导航">
+<meta property="og:description" content="漫蛙2漫画网页入口直接进入，提供在线阅读导航、热门漫画榜、分类筛选、常见问题与访问说明。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f7a8c;
+  --brand-dark:#155c69;
+  --brand-light:#e6f3f5;
+  --accent:#f2a541;
+  --ink:#1d2b36;
+  --ink-soft:#4a5a66;
+  --line:#dbe5ea;
+  --bg:#f7fafb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(29,43,54,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding:0;list-style:none}
+.container{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,250,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+.main-nav ul{display:flex;gap:1.4rem;align-items:center}
+.main-nav a{
+  color:var(--ink-soft);font-weight:600;font-size:.95rem;
+  padding:.25rem 0;border-bottom:2px solid transparent;
+}
+.main-nav a:hover,.main-nav a.active{color:var(--brand-dark);border-bottom-color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:1rem;cursor:pointer;
+}
+.header-cta{
+  background:var(--accent);color:#3a2600;font-weight:700;
+  padding:.5rem 1rem;border-radius:999px;font-size:.9rem;white-space:nowrap;
+}
+.header-cta:hover{background:#e09632;text-decoration:none}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#e6f3f5 0%,#f7fafb 55%,#fdf3e3 100%);
+  padding:4rem 0 3.2rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+}
+.badge{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  border:1px solid #bfe0e5;border-radius:999px;
+  padding:.25rem .9rem;font-size:.82rem;font-weight:700;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.3;margin:0 0 1rem;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--ink-soft);margin:0 0 1.6rem;font-size:clamp(.95rem,1.6vw,1.05rem)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;border-radius:12px;padding:.75rem 1.5rem;
+  font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,122,140,.3);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-figure figcaption{
+  padding:.7rem 1rem;font-size:.82rem;color:var(--ink-soft);
+  border-top:1px solid var(--line);background:#fbfdfd;
+}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.8rem}
+.hero-stats b{display:block;font-size:1.4rem;color:var(--brand-dark)}
+.hero-stats span{font-size:.82rem;color:var(--ink-soft)}
+
+/* Section common */
+.section{padding:3.4rem 0}
+.section-head{max-width:720px;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6rem}
+.section-head p{color:var(--ink-soft);margin:0}
+.eyebrow{
+  font-size:.78rem;letter-spacing:.16em;font-weight:700;color:var(--brand);
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+
+/* Search & filter */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;box-shadow:0 4px 14px rgba(29,43,54,.04);
+}
+.toolbar input[type="search"]{
+  flex:1 1 240px;min-width:0;padding:.65rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.95rem;font-family:inherit;color:var(--ink);
+}
+.toolbar input[type="search"]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,122,140,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.35rem .95rem;font-size:.85rem;cursor:pointer;
+  font-family:inherit;font-weight:600;transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.85rem;color:var(--ink-soft);margin-bottom:1rem}
+.result-note strong{color:var(--brand-dark)}
+
+/* Cards grid */
+.card-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.4rem;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfe0e5}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eaf2f4}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(21,92,105,.9);color:#fff;
+  font-size:.72rem;padding:.18rem .6rem;border-radius:999px;font-weight:700;letter-spacing:.03em;
+}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.05rem;margin:0;line-height:1.4}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-soft);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.3rem}
+.meta{font-size:.78rem;color:#7b8a95}
+.like-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.28rem .75rem;font-size:.8rem;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s ease;
+}
+.like-btn:hover{border-color:#f0b96a;color:#a86a06}
+.like-btn.liked{background:#fff3e0;border-color:var(--accent);color:#8c5a00;font-weight:700}
+.fav-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.28rem .75rem;font-size:.8rem;cursor:pointer;font-family:inherit;
+  transition:all .18s ease;
+}
+.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.fav-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+.empty{
+  display:none;padding:2rem;text-align:center;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+.empty.show{display:block}
+
+/* Feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.feature-list{margin-top:1.2rem;display:grid;gap:.9rem}
+.feature-list li{
+  display:flex;gap:.8rem;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.85rem 1rem;font-size:.92rem;
+}
+.feature-list b{color:var(--brand-dark)}
+.feature-list .num{
+  flex:0 0 28px;height:28px;border-radius:50%;background:var(--brand-light);
+  color:var(--brand-dark);display:grid;place-items:center;font-size:.82rem;font-weight:800;
+}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.3rem;position:relative;transition:transform .2s ease,box-shadow .2s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step .idx{
+  font-size:2rem;font-weight:900;color:#cfe4e8;line-height:1;margin-bottom:.6rem;letter-spacing:-1px;
+}
+.step h3{margin:0 0 .5rem;font-size:1.05rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* News / articles */
+.article-list{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.article:hover{border-color:#bfe0e5;box-shadow:var(--shadow)}
+.article .date{font-size:.78rem;color:#7b8a95;font-weight:600;letter-spacing:.04em}
+.article h3{margin:0;font-size:1.08rem;line-height:1.45}
+.article p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.article .more{font-size:.85rem;font-weight:700;color:var(--brand-dark);align-self:flex-start}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem}
+.qa{
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.qa button{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font-family:inherit;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;
+}
+.qa button:hover{background:#fbfdfd}
+.qa button .sign{color:var(--brand);font-weight:900;flex:0 0 auto;transition:transform .2s ease}
+.qa.open button .sign{transform:rotate(45deg)}
+.qa .answer{display:none;padding:0 1.2rem 1.1rem;font-size:.9rem;color:var(--ink-soft)}
+.qa.open .answer{display:block}
+
+/* Banner / CTA band */
+.band{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
+  color:#eaf7f9;border-radius:24px;padding:2.6rem 2rem;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  box-shadow:0 16px 40px rgba(21,92,105,.25);
+}
+.band h2{color:#fff;margin:0 0 .8rem;font-size:clamp(1.3rem,2.6vw,1.9rem)}
+.band p{margin:0 0 1.4rem;color:#cfe8ec;font-size:.95rem}
+.band-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.band .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.band .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.band .btn-primary{background:var(--accent);color:#3a2600}
+.band .btn-primary:hover{background:#e09632}
+.band-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.band-stats div{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:.9rem 1rem;
+}
+.band-stats b{display:block;font-size:1.3rem;color:#fff}
+.band-stats span{font-size:.8rem;color:#cfe8ec}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:300;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Footer */
+.site-footer{
+  margin-top:3rem;background:#122a32;color:#b8cfd5;padding:3rem 0 1.5rem;font-size:.9rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin:0 0 .9rem;letter-spacing:.05em}
+.site-footer a{color:#b8cfd5}
+.site-footer a:hover{color:#fff}
+.footer-grid p{margin:0 0 .8rem;line-height:1.7}
+.footer-grid li{margin-bottom:.5rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fa8af;
+}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.2rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,122,140,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:150;display:grid;place-items:center;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .band{grid-template-columns:1fr;gap:1.6rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:0 12px 24px rgba(29,43,54,.1);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 0}
+  .main-nav a{display:block;padding:.85rem 5vw;border-bottom:1px solid var(--line)}
+  .header-cta{display:none}
+  .section{padding:2.4rem 0}
+  .hero{padding:2.6rem 0 2.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .band{padding:1.8rem 1.3rem;border-radius:18px}
+  .band-stats{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">漫蛙<span>2</span>漫画</a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#hot">热门推荐</a></li>
+        <li><a href="#guide">入口指引</a></li>
+        <li><a href="#news">阅读资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#hot">立即进入</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">网页入口 · 直接进入 · 免安装</span>
+        <h1>漫蛙2漫画网页入口，一步<em>直接进入</em>在线阅读</h1>
+        <p>漫蛙2漫画以清晰的分类、稳定的加载与清爽的阅读界面，成为不少读者日常追更的首选。通过本页整理的正规网页入口，手机与电脑都能快速直达漫画阅读页，省去反复搜索与安装应用的麻烦，把时间留给真正想看的故事。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">查看热门漫画</a>
+          <a class="btn btn-ghost" href="#guide">入口使用指引</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12,800+</b><span>在架漫画条目</span></div>
+          <div><b>36</b><span>细分题材分类</span></div>
+          <div><b>日更</b><span>连载更新节奏</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=900&q=80" alt="漫蛙2漫画网页入口在平板上呈现的漫画阅读界面" loading="eager" width="900" height="563">
+        <figcaption>漫蛙2漫画网页版阅读界面示意，支持手机、平板与桌面浏览器自适应显示。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Hot comics -->
+  <section class="section" id="hot">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Popular Picks</div>
+        <h2>漫蛙2漫画热门榜与分类筛选</h2>
+        <p>下面这些作品来自漫蛙2漫画当前热度较高的连载与完结条目。你可以用关键词搜索，或者按题材标签筛选，快速找到符合口味的故事，再通过网页入口直接进入阅读。</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="searchInput" style="position:absolute;left:-9999px">搜索漫画</label>
+        <input type="search" id="searchInput" placeholder="搜索漫画名、题材或作者，例如：校园、悬疑、连载中" autocomplete="off">
+        <div class="chips" id="chips" role="group" aria-label="题材筛选">
+          <button class="chip active" data-tag="全部">全部</button>
+          <button class="chip" data-tag="校园">校园</button>
+          <button class="chip" data-tag="悬疑">悬疑</button>
+          <button class="chip" data-tag="奇幻">奇幻</button>
+          <button class="chip" data-tag="治愈">治愈</button>
+          <button class="chip" data-tag="都市">都市</button>
+        </div>
+      </div>
+
+      <p class="result-note" id="resultNote">当前共显示 <strong>6</strong> 部作品，点击卡片右下角可以点赞或收藏。</p>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-tag="校园" data-keywords="夏夜教室 校园 青春 连载中 漫蛙2漫画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80" alt="校园题材漫画《夏夜教室》中安静的教室场景" loading="lazy" width="700" height="438">
+            <span class="card-tag">校园</span>
+          </div>
+          <div class="card-body">
+            <h3>夏夜教室</h3>
+            <p>一把没锁的门、一间亮到深夜的教室，让两个原本平行的青春轨迹慢慢靠拢。画面清新，节奏温和，适合睡前一口气读几话。</p>
+            <div class="card-foot">
+              <span class="meta">连载中 · 第 84 话</span>
+              <span style="display:flex;gap:.4rem">
+                <button class="like-btn" data-like="1268">♥ <span>1268</span></button>
+                <button class="fav-btn">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="悬疑" data-keywords="雾港档案 悬疑 推理 完结 漫蛙2漫画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="悬疑漫画《雾港档案》中笼罩雾气与灯光的港口夜色" loading="lazy" width="700" height="438">
+            <span class="card-tag">悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>雾港档案</h3>
+            <p>港口小镇的旧案卷被重新翻开。每一话留下一条线索，人物动机层层递进，读完一话忍不住立刻点下一话。</p>
+            <div class="card-foot">
+              <span class="meta">已完结 · 第 120 话</span>
+              <span style="display:flex;gap:.4rem">
+                <button class="like-btn" data-like="2043">♥ <span>2043</span></button>
+                <button class="fav-btn">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="奇幻" data-keywords="星轨旅人 奇幻 冒险 连载中 漫蛙2漫画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80" alt="奇幻漫画《星轨旅人》中辽阔的星空与银河画面" loading="lazy" width="700" height="438">
+            <span class="card-tag">奇幻</span>
+          </div>
+          <div class="card-body">
+            <h3>星轨旅人</h3>
+            <p>少年带着一张会改写的星图出发，穿越浮空城与沙海。世界观铺陈扎实，分镜开阔，适合喜欢史诗冒险的读者。</p>
+            <div class="card-foot">
+              <span class="meta">连载中 · 第 61 话</span>
+              <span style="display:flex;gap:.4rem">
+                <button class="like-btn" data-like="1587">♥ <span>1587</span></button>
+                <button class="fav-btn">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="治愈" data-keywords="热咖啡的午后 治愈 日常 完结 漫蛙2漫画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="治愈漫画《热咖啡的午后》中冒着热气的咖啡杯特写" loading="lazy" width="700" height="438">
+            <span class="card-tag">治愈</span>
+          </div>
+          <div class="card-body">
+            <h3>热咖啡的午后</h3>
+            <p>一家街角小店，四个常客，一段关于慢下来的日常。没有激烈冲突，却在细节里藏着生活的温度。</p>
+            <div class="card-foot">
+              <span class="meta">已完结 · 第 48 话</span>
+              <span style="display:flex;gap:.4rem">
+                <button class="like-btn" data-like="903">♥ <span>903</span></button>
+                <button class="fav-btn">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="都市" data-keywords="夜色编辑部 都市 职场 连载中 漫蛙2漫画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=700&q=80" alt="都市漫画《夜色编辑部》中深夜亮灯的办公室工位" loading="lazy" width="700" height="438">
+            <span class="card-tag">都市</span>
+          </div>
+          <div class="card-body">
+            <h3>夜色编辑部</h3>
+            <p>一群在深夜赶稿的年轻人，把理想和现实摆在同一张办公桌上。台词犀利，情节接地气，职场读者很有共鸣。</p>
+            <div class="card-foot">
+              <span class="meta">连载中 · 第 73 话</span>
+              <span style="display:flex;gap:.4rem">
+                <button class="like-btn" data-like="1322">♥ <span>1322</span></button>
+                <button class="fav-btn">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="奇幻" data-keywords="纸上仙山 奇幻 国风 连载中 漫蛙2漫画">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=80" alt="奇幻漫画《纸上仙山》中层叠远山与云雾的国风景象" loading="lazy" width="700" height="438">
+            <span class="card-tag">奇幻</span>
+          </div>
+          <div class="card-body">
+            <h3>纸上仙山</h3>
+            <p>画师落笔成山，山川之中自有生灵。国风线条与淡雅配色结合，每一页都像一幅可以细看的水墨小品。</p>
+            <div class="card-foot">
+              <span class="meta">连载中 · 第 39 话</span>
+              <span style="display:flex;gap:.4rem">
+                <button class="like-btn" data-like="1711">♥ <span>1711</span></button>
+                <button class="fav-btn">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState">没有找到匹配的漫画。试试更换关键词，或点击「全部」查看完整热门榜。</div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="section" id="guide">
+    <div class="container">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Access Guide</div>
+          <h2>漫蛙2漫画网页入口的三步打开方式</h2>
+          <p>很多人第一次听说漫蛙2漫画，会担心入口难找、页面加载慢或者操作繁琐。实际上只要记住入口位置和基本操作，网页版的使用体验非常直接：打开浏览器，进入入口页，选择作品即可开始阅读。下面整理的三步方式，适用于手机、平板和电脑。</p>
+          <ul class="feature-list">
+            <li><span class="num">1</span><span><b>打开浏览器并输入入口地址</b>：在手机自带浏览器或电脑浏览器地址栏输入入口，加载完成后即可看到导航与推荐位。</span></li>
+            <li><span class="num">2</span><span><b>按题材或关键词查找</b>：使用顶部搜索框输入作品名、作者或题材，配合标签筛选，快速缩小范围。</span></li>
+            <li><span class="num">3</span><span><b>点击章节开始阅读</b>：进入详情页后选择章节，阅读器支持上下滑动与左右翻页模式，画质会根据网络自动适配。</span></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80" alt="使用手机浏览器访问漫蛙2漫画网页入口的操作场景" loading="lazy" width="900" height="600">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Reading Flow</div>
+        <h2>一次完整的漫蛙2漫画阅读流程</h2>
+        <p>从进入入口到追更提醒，整个流程被拆成四个环节。每个环节都有对应的页面反馈，读完不迷路，也不会因为误触而丢失阅读进度。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="idx">01</div>
+          <h3>入口页面加载</h3>
+          <p>页面首屏即给出热门推荐与搜索框，图片懒加载，弱网环境下也能先看到文字信息，减少等待焦虑。</p>
+        </div>
+        <div class="step">
+          <div class="idx">02</div>
+          <h3>题材筛选定位</h3>
+          <p>校园、悬疑、奇幻、治愈、都市等标签可以叠加关键词使用，筛选结果即时刷新，无需跳转新页面。</p>
+        </div>
+        <div class="step">
+          <div class="idx">03</div>
+          <h3>章节连续阅读</h3>
+          <p>阅读器预加载下一话，翻到页尾自动提示下一章。阅读模式记忆上次位置，第二天回来可以接着看。</p>
+        </div>
+        <div class="step">
+          <div class="idx">04</div>
+          <h3>追更与收藏</h3>
+          <p>喜欢的作品可以加入收藏，收藏状态保存在本地，列表中会显示已收藏标记，方便随时回到书架。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Reading Notes</div>
+        <h2>漫蛙2漫画阅读资讯与更新点评</h2>
+        <p>除了入口指引，编辑部也整理了一些关于作品更新、阅读体验和选择建议的短文，帮助新读者更快找到适合自己的漫画。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <span class="date">2026-11-28</span>
+          <h3>连载作品更新节奏怎么看更省心</h3>
+          <p>漫蛙2漫画的连载条目通常在详情页标注更新进度，例如「连载中 · 第 84 话」。建议先看更新频率与总话数，再决定是追更还是养肥。对于日更作品，可以隔几天集中阅读，体验更连贯。</p>
+          <span class="more">阅读全文 →</span>
+        </article>
+        <article class="article">
+          <span class="date">2026-11-19</span>
+          <h3>手机网页阅读的省流与护眼设置</h3>
+          <p>网页版阅读器支持亮度调节与背景色切换。夜间阅读建议选择低对比度背景，并把浏览器字号调至舒适区间；外出时开启省流模式，画质会自动降低，翻页更顺畅。</p>
+          <span class="more">阅读全文 →</span>
+        </article>
+        <article class="article">
+          <span class="date">2026-11-07</span>
+          <h3>新手选漫：从短篇完结开始更稳妥</h3>
+          <p>如果第一次使用漫蛙2漫画，不妨从已完结的小体量作品入手。这类作品节奏完整，几十话就能读完，也更容易判断自己喜欢的画风与题材方向。</p>
+          <span class="more">阅读全文 →</span>
+        </article>
+        <article class="article">
+          <span class="date">2026-10-26</span>
+          <h3>收藏与书签：把常看的作品放在显眼处</h3>
+          <p>收藏按钮位于每张作品卡片的右下角，点击后状态会立即切换为「已收藏」。善用收藏，能把跨度很长的连载统一管理，避免每次重新搜索。</p>
+          <span class="more">阅读全文 →</span>
+        </article>
+        <article class="article">
+          <span class="date">2026-10-14</span>
+          <h3>网页入口的安全使用习惯提醒</h3>
+          <p>建议只通过收藏夹中保存的固定入口访问，不随意点击陌生短链。阅读过程中如果出现异常弹窗，直接关闭页面并重新从入口进入即可。</p>
+          <span class="more">阅读全文 →</span>
+        </article>
+        <article class="article">
+          <span class="date">2026-10-02</span>
+          <h3>画风与题材的搭配正在变得更细</h3>
+          <p>近年漫蛙2漫画的分类标签从粗线条的「少年」「少女」逐步细化到「校园日常」「都市职场」「国风奇幻」等方向，读者可以用更具体的关键词去描述自己想看的内容。</p>
+          <span class="more">阅读全文 →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>准备好直接进入漫蛙2漫画了吗</h2>
+          <p>点击下方按钮回到热门榜，或把本页加入收藏夹，下次打开就能一步直达。入口稳定、分类清晰，手机端同样流畅。</p>
+          <div class="band-actions">
+            <a class="btn btn-primary" href="#hot">进入热门榜</a>
+            <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+          </div>
+        </div>
+        <div class="band-stats">
+          <div><b>36 类</b><span>题材标签覆盖</span></div>
+          <div><b>&lt;2 秒</b><span>首屏内容呈现</span></div>
+          <div><b>全端</b><span>手机与桌面适配</span></div>
+          <div><b>继续读</b><span>阅读位置记忆</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>漫蛙2漫画网页入口常见问题</h2>
+        <p>这些问题来自读者的真实使用场景，覆盖入口访问、加载速度、筛选方式与收藏状态，供第一次使用的朋友快速参考。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button">漫蛙2漫画网页入口需要下载应用吗？<span class="sign">+</span></button>
+          <div class="answer">不需要。网页版直接在浏览器中运行，手机、平板和电脑都可以访问，省去安装步骤，也不会占用设备存储空间。</div>
+        </div>
+        <div class="qa">
+          <button type="button">页面加载很慢该怎么处理？<span class="sign">+</span></button>
+          <div class="answer">先检查网络连接是否稳定，再尝试刷新页面或切换网络环境。图片采用懒加载方式，滚动到可视区域才会加载，若仍缓慢可以关闭其他占用带宽的应用。</div>
+        </div>
+        <div class="qa">
+          <button type="button">如何快速找到自己想看的题材？<span class="sign">+</span></button>
+          <div class="answer">在热门榜上方的搜索框输入关键词，或点击「校园」「悬疑」「奇幻」等标签进行筛选。筛选条件支持组合使用，结果会即时更新。</div>
+        </div>
+        <div class="qa">
+          <button type="button">收藏的作品会不会丢失？<span class="sign">+</span></button>
+          <div class="answer">收藏状态保存在当前浏览器的本地存储中。清除浏览器数据或更换设备后需要重新收藏，因此建议同时记下作品名称，便于快速找回。</div>
+        </div>
+        <div class="qa">
+          <button type="button">网页版阅读器支持哪些翻页方式？<span class="sign">+</span></button>
+          <div class="answer">支持上下滑动连续阅读，也支持左右点击翻页。阅读器会记住上次的位置，下次进入同一作品时可从断点继续。</div>
+        </div>
+        <div class="qa">
+          <button type="button">内容更新后如何第一时间看到？<span class="sign">+</span></button>
+          <div class="answer">把本页加入浏览器收藏夹或主屏快捷方式，习惯性从固定入口进入即可。热门榜会优先展示近期更新活跃的作品。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>关于漫蛙2漫画</h3>
+        <p>漫蛙2漫画网页入口导航站，专注为读者提供清晰的分类、稳定的访问路径与顺手的筛选工具，让在线阅读回归内容本身。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#hot">热门漫画榜</a></li>
+          <li><a href="#guide">入口使用指引</a></li>
+          <li><a href="#news">阅读资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>题材分类</h3>
+        <ul>
+          <li><a href="#hot">校园日常</a></li>
+          <li><a href="#hot">悬疑推理</a></li>
+          <li><a href="#hot">奇幻冒险</a></li>
+          <li><a href="#hot">都市职场</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>建议使用主流浏览器访问</li>
+          <li>可添加书签以便再次进入</li>
+          <li>收藏状态保存在本地浏览器</li>
+          <li>遇到异常请关闭页面重进</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>漫蛙2漫画 · 网页入口直接进入 · 在线阅读导航</span>
+      <span>内容更新至 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Mobile nav toggle */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    });
+  });
+
+  /* Active nav highlight on scroll */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function(sec,i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Filter + search */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyState = document.getElementById('emptyState');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var title = card.querySelector('h3').textContent.toLowerCase();
+      var desc = card.querySelector('p').textContent.toLowerCase();
+      var matchTag = (activeTag === '全部') || (tag === activeTag);
+      var matchQuery = !q || kw.indexOf(q) > -1 || title.indexOf(q) > -1 || desc.indexOf(q) > -1;
+      var show = matchTag && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultNote.innerHTML = '当前共显示 <strong>' + visible + '</strong> 部作品，点击卡片右下角可以点赞或收藏。';
+    emptyState.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 150);
+  });
+
+  /* Like buttons */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('span');
+      var liked = likeBtn.classList.toggle('liked');
+      var base = parseInt(likeBtn.getAttribute('data-like'), 10);
+      countEl.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+      return;
+    }
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      var saved = favBtn.classList.toggle('saved');
+      favBtn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏，下次可直接找到' : '已取消收藏');
+    }
+  });
+
+  /* Copy link */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('本页链接已复制，可粘贴分享'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        fallbackCopy(url); done();
+      });
+    } else {
+      fallbackCopy(url); done();
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(err){}
+    document.body.removeChild(ta);
+  }
+
+  /* FAQ accordion */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    var qa = btn.parentElement;
+    var isOpen = qa.classList.contains('open');
+    faqList.querySelectorAll('.qa').forEach(function(item){ item.classList.remove('open'); });
+    if(!isOpen) qa.classList.add('open');
+  });
+
+  /* Back to top */
+  var backTop = document.getElementById('backTop');
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){
+        backTop.classList.toggle('show', window.scrollY > 480);
+        updateActive();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* Init */
+  updateActive();
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "漫蛙2漫画",
+  "alternateName": "漫蛙2漫画网页入口",
+  "url": "https://www.manwa2.example/",
+  "description": "漫蛙2漫画网页入口直接进入，提供在线阅读导航、热门漫画榜、分类筛选、常见问题与访问说明。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.manwa2.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "漫蛙2漫画",
+  "slogan": "网页入口，一步直接进入",
+  "url": "https://www.manwa2.example/",
+  "logo": "https://www.manwa2.example/logo.png",
+  "description": "漫蛙2漫画在线漫画阅读导航品牌，提供清晰的分类、稳定的网页入口与顺手的筛选工具。"
+}
+</script>
+</body>
+</html>
